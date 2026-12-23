@@ -20,8 +20,19 @@ describe('isSafeRedirectPath', () => {
     'http://evil.com',
     '/login',
     '/login?redirect=%2Fusers',
-    'https://evil.com/path'
-  ])('rejects %s', (path) => {
+    'https://evil.com/path',
+    String.raw`/\evil.com`,
+    String.raw`/\/evil.com`,
+    '/\t/evil.com',
+    '/\n/evil.com',
+    '/\r\nSet-Cookie:x',
+    '/\u0000/evil.com',
+    '/\u007f',
+    '/login/',
+    '/login/extra',
+    '/./login',
+    '/a/../login'
+  ])('rejects %j', (path) => {
     expect(isSafeRedirectPath(path)).toBe(false);
   });
 });
@@ -52,6 +63,23 @@ describe('getRedirectTarget', () => {
       '/'
     );
     expect(getRedirectTarget(new URLSearchParams('redirect=/login'))).toBe('/');
+  });
+
+  it('returns the normalized path', () => {
+    expect(
+      getRedirectTarget(new URLSearchParams('redirect=/a/../users?x=1%23y'))
+    ).toBe('/users?x=1#y');
+    expect(getRedirectTarget(new URLSearchParams('redirect=/apps#tab'))).toBe(
+      '/apps#tab'
+    );
+  });
+
+  it('falls back on backslash and control character tricks', () => {
+    const params = new URLSearchParams();
+    params.set('redirect', String.raw`/\evil.com`);
+    expect(getRedirectTarget(params)).toBe('/');
+    params.set('redirect', '/\t/evil.com');
+    expect(getRedirectTarget(params)).toBe('/');
   });
 
   it('honours a custom fallback', () => {
