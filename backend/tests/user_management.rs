@@ -20,7 +20,7 @@ async fn create_edit_delete_user_flow() {
   let (server, _) = TestServer::start_with_admin().await;
 
   let email = format!("{}@example.com", unique("member"));
-  let password = server.encrypt_password("memberpass1").await;
+  let password = server.encrypt_password("memberpassword1").await;
   let resp = server
     .post(
       "/user/management",
@@ -50,7 +50,7 @@ async fn create_edit_delete_user_flow() {
 async fn create_user_with_duplicate_email_conflicts() {
   let (server, _) = TestServer::start_with_admin().await;
 
-  let password = server.encrypt_password("memberpass1").await;
+  let password = server.encrypt_password("memberpassword1").await;
   let resp = server
     .post(
       "/user/management",

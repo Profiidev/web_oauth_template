@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { resetPassword } from '#routes/password/reset/schema.svelte.ts';
 
 const base = {
-  confirm_password: 'secret',
-  new_password: 'secret',
+  confirm_password: 'long-enough-pw',
+  new_password: 'long-enough-pw',
   token: 'tok'
 };
 
@@ -12,11 +12,11 @@ describe('resetPassword schema', () => {
     expect(resetPassword.safeParse(base).success).toBe(true);
   });
 
-  it('rejects a password shorter than six characters', () => {
+  it('rejects a password shorter than twelve characters', () => {
     const r = resetPassword.safeParse({
       ...base,
-      confirm_password: 'short',
-      new_password: 'short'
+      confirm_password: 'elevenchars',
+      new_password: 'elevenchars'
     });
     expect(r.success).toBe(false);
   });

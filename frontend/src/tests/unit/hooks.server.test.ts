@@ -57,7 +57,7 @@ describe('handleFetch', () => {
 });
 
 describe('handle', () => {
-  it('resolves with a permissive header filter', async () => {
+  it('serializes only the headers the client needs', async () => {
     const resolve = vi.fn(
       async (_event: unknown, _opts: unknown) => new Response('page')
     );
@@ -67,8 +67,13 @@ describe('handle', () => {
       filterSerializedResponseHeaders: expect.any(Function)
     });
     const opts = resolve.mock.calls[0][1] as {
-      filterSerializedResponseHeaders: () => boolean;
+      filterSerializedResponseHeaders: (name: string) => boolean;
     };
-    expect(opts.filterSerializedResponseHeaders()).toBe(true);
+    const filter = opts.filterSerializedResponseHeaders;
+    expect(filter('content-type')).toBe(true);
+    expect(filter('Content-Length')).toBe(true);
+    expect(filter('set-cookie')).toBe(false);
+    expect(filter('authorization')).toBe(false);
+    expect(filter('x-kuiper-version')).toBe(false);
   });
 });

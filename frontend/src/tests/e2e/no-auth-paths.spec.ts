@@ -68,3 +68,18 @@ test.describe('noAuthPaths with auth', () => {
     });
   }
 });
+
+test.describe('login redirect target', () => {
+  for (const redirect of ['/%5Cevil.com', '/%09/evil.com', '//evil.com']) {
+    test(`keeps an authenticated user on site for ${redirect}`, async ({
+      context,
+      page
+    }) => {
+      await setupSession(context);
+      await gotoReady(page, `/login?redirect=${redirect}`);
+
+      expect(new URL(page.url()).host).toBe('localhost:4173');
+      expect(pathname(page)).toBe('/');
+    });
+  }
+});

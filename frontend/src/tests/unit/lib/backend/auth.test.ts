@@ -57,10 +57,21 @@ describe('getOidcUrl', () => {
     const url = await mod.getOidcUrl('/account');
 
     expect(get).toHaveBeenCalledWith(
-      '/api/auth/oidc/url?redirect_to=/account',
+      '/api/auth/oidc/url?redirect_to=%2Faccount',
       expect.objectContaining({ res_type: 'Json' })
     );
     expect(url).toBe('https://idp/authorize');
+  });
+
+  it('encodes the redirect so it can not add query parameters', async () => {
+    get.mockResolvedValue({ url: 'https://idp/authorize' });
+
+    await mod.getOidcUrl('/apps?tab=logs&x=1#top');
+
+    const [url] = get.mock.calls.at(-1) as [string];
+    const params = new URL(url, 'http://localhost').searchParams;
+    expect([...params.keys()]).toEqual(['redirect_to']);
+    expect(params.get('redirect_to')).toBe('/apps?tab=logs&x=1#top');
   });
 
   it('omits the query string when no redirect is given', async () => {

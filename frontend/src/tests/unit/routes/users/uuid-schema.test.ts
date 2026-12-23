@@ -48,13 +48,13 @@ describe('formatData', () => {
 });
 
 describe('resetPassword + changeEmailSchema', () => {
-  it('requires at least six characters for the new password', () => {
-    expect(resetPassword.safeParse({ new_password: 'secret' }).success).toBe(
-      true
-    );
-    expect(resetPassword.safeParse({ new_password: 'short' }).success).toBe(
-      false
-    );
+  it('requires at least twelve characters for the new password', () => {
+    expect(
+      resetPassword.safeParse({ new_password: 'twelve-chars' }).success
+    ).toBe(true);
+    expect(
+      resetPassword.safeParse({ new_password: 'elevenchars' }).success
+    ).toBe(false);
   });
 
   it('validates the new email', () => {

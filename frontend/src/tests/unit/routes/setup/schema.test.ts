@@ -18,7 +18,7 @@ describe('databaseSetupSchema', () => {
 });
 
 describe('adminUser schema', () => {
-  const valid = { email: 'a@b.com', password: 'secret', username: 'abc' };
+  const valid = { email: 'a@b.com', password: 'twelve-chars', username: 'abc' };
 
   it('accepts a valid admin user', () => {
     expect(adminUser.safeParse(valid).success).toBe(true);
@@ -30,10 +30,10 @@ describe('adminUser schema', () => {
     );
   });
 
-  it('rejects a password shorter than six characters', () => {
-    expect(adminUser.safeParse({ ...valid, password: '12345' }).success).toBe(
-      false
-    );
+  it('rejects a password shorter than twelve characters', () => {
+    expect(
+      adminUser.safeParse({ ...valid, password: 'elevenchars' }).success
+    ).toBe(false);
   });
 
   it('rejects a username shorter than three characters', () => {

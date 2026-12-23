@@ -14,7 +14,7 @@ async fn pg_boot_setup_and_login() {
   let (server, admin) = TestServer::with_admin(TestServer::start_pg().await).await;
 
   server.clear_cookies();
-  let resp = server.login("admin@example.com", "hunter2pass").await;
+  let resp = server.login("admin@example.com", "hunter2password").await;
   assert_eq!(resp.status(), StatusCode::OK);
 
   let info: Value = server.get("/user/info").await.json().await.unwrap();
@@ -26,7 +26,7 @@ async fn pg_user_and_group_flow() {
   let (server, _) = TestServer::with_admin(TestServer::start_pg().await).await;
 
   let email = format!("{}@example.com", unique("member"));
-  let password = server.encrypt_password("memberpass1").await;
+  let password = server.encrypt_password("memberpassword1").await;
   let resp = server
     .post(
       "/user/management",
@@ -41,7 +41,7 @@ async fn pg_user_and_group_flow() {
     .unwrap();
 
   // duplicate email hits the postgres unique constraint
-  let password = server.encrypt_password("memberpass1").await;
+  let password = server.encrypt_password("memberpassword1").await;
   let resp = server
     .post(
       "/user/management",
@@ -70,7 +70,7 @@ async fn pg_user_and_group_flow() {
   // the new member can log in on postgres too
   server.clear_cookies();
   assert_eq!(
-    server.login(&email, "memberpass1").await.status(),
+    server.login(&email, "memberpassword1").await.status(),
     StatusCode::OK
   );
   let info: Value = server.get("/user/info").await.json().await.unwrap();
@@ -78,7 +78,7 @@ async fn pg_user_and_group_flow() {
 
   // deleting the user cascades its group membership
   server.clear_cookies();
-  server.login("admin@example.com", "hunter2pass").await;
+  server.login("admin@example.com", "hunter2password").await;
   let resp = server
     .delete("/user/management", json!({ "uuid": user }))
     .await;

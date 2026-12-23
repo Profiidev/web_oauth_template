@@ -9,18 +9,28 @@ describe('passwordChange schema', () => {
     expect(
       passwordChange.safeParse({
         old_password: 'old',
-        password: 'new',
-        password_confirm: 'new'
+        password: 'new-password-1',
+        password_confirm: 'new-password-1'
       }).success
     ).toBe(true);
+  });
+
+  it('rejects a new password shorter than twelve characters', () => {
+    expect(
+      passwordChange.safeParse({
+        old_password: 'old',
+        password: 'elevenchars',
+        password_confirm: 'elevenchars'
+      }).success
+    ).toBe(false);
   });
 
   it('rejects a missing old password', () => {
     expect(
       passwordChange.safeParse({
         old_password: '',
-        password: 'new',
-        password_confirm: 'new'
+        password: 'new-password-1',
+        password_confirm: 'new-password-1'
       }).success
     ).toBe(false);
   });

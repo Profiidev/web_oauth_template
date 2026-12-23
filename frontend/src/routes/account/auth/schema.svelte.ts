@@ -1,8 +1,9 @@
 import { z } from 'zod';
+import { MIN_PASSWORD_LENGTH, PASSWORD_TOO_SHORT } from '#lib/password.ts';
 
 export const passwordChange = z.object({
   old_password: z.string().min(1, 'Old Password is required'),
-  password: z.string().min(1, 'Password is required'),
+  password: z.string().min(MIN_PASSWORD_LENGTH, PASSWORD_TOO_SHORT),
   password_confirm: z.string().min(1, 'Password Confirm is required')
 });
 
