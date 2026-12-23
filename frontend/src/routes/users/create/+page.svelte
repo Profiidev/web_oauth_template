@@ -6,6 +6,7 @@
   import Information from './Information.svelte';
   import { createUser } from '#lib/client/index.ts';
   import { getEncrypt } from '#lib/backend/auth.svelte.ts';
+  import { MIN_PASSWORD_LENGTH, PASSWORD_TOO_SHORT } from '#lib/password.ts';
 
   let { data } = $props();
 
@@ -29,9 +30,12 @@
 
   const submit = async (rawData: object) => {
     let anyData = rawData as any;
-    if (!mailActive && (!anyData.password || anyData.password.length < 6)) {
+    if (
+      !mailActive &&
+      (!anyData.password || anyData.password.length < MIN_PASSWORD_LENGTH)
+    ) {
       return {
-        error: 'Password must be at least 6 characters long.',
+        error: PASSWORD_TOO_SHORT,
         field: 'password'
       };
     }
