@@ -10,6 +10,8 @@ export enum Permission {
 export const avatarUrl = '/api/user/info/avatar';
 
 export const OIDC_ERRORS = {
+  email_in_use:
+    'SSO login failed: A local account uses this email and the provider has not verified it.',
   invalid_client: 'SSO login failed: Invalid client.',
   invalid_code: 'SSO login failed: Invalid authorization code.',
   invalid_grant: 'SSO login failed: Invalid grant.',
