@@ -21,7 +21,7 @@ async fn is_setup_reports_false_then_true() {
   assert_eq!(body["db_backend"], "SQLite");
 
   server
-    .setup_admin("admin", "admin@example.com", "hunter2pass")
+    .setup_admin("admin", "admin@example.com", "hunter2password")
     .await;
 
   let body: Value = server.get("/setup").await.json().await.unwrap();
@@ -63,7 +63,7 @@ async fn setup_twice_conflicts() {
 #[tokio::test]
 async fn setup_rejects_empty_username() {
   let server = TestServer::start().await;
-  let encrypted = server.encrypt_password("hunter2pass").await;
+  let encrypted = server.encrypt_password("hunter2password").await;
 
   let resp = server
     .post(
@@ -81,7 +81,7 @@ async fn setup_rejects_empty_username() {
 #[tokio::test]
 async fn setup_rejects_empty_email() {
   let server = TestServer::start().await;
-  let encrypted = server.encrypt_password("hunter2pass").await;
+  let encrypted = server.encrypt_password("hunter2password").await;
 
   let resp = server
     .post(
@@ -101,7 +101,7 @@ async fn login_with_correct_password_succeeds() {
   let (server, admin_id) = TestServer::start_with_admin().await;
   server.clear_cookies();
 
-  let resp = server.login("admin@example.com", "hunter2pass").await;
+  let resp = server.login("admin@example.com", "hunter2password").await;
   assert_eq!(resp.status(), StatusCode::OK);
   assert!(extract_jwt_cookie(&resp).is_some());
   let body: Value = resp.json().await.unwrap();

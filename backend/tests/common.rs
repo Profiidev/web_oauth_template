@@ -138,7 +138,7 @@ impl TestServer {
   /// Complete first-run setup with a default admin on an already booted server.
   pub async fn with_admin(server: TestServer) -> (TestServer, Uuid) {
     let id = server
-      .setup_admin("admin", "admin@example.com", "hunter2pass")
+      .setup_admin("admin", "admin@example.com", "hunter2password")
       .await;
     (server, id)
   }

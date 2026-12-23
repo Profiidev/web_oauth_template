@@ -62,8 +62,8 @@ async fn mail_settings_readable_by_admin() {
 async fn password_change_flow() {
   let (server, _) = TestServer::start_with_admin().await;
 
-  let old_pw = server.encrypt_password("hunter2pass").await;
-  let new_pw = server.encrypt_password("brandnewpass").await;
+  let old_pw = server.encrypt_password("hunter2password").await;
+  let new_pw = server.encrypt_password("brandnewpassword").await;
   let resp = server
     .post(
       "/user/account/password",
@@ -74,11 +74,11 @@ async fn password_change_flow() {
 
   // The new password now logs in; the old one does not.
   server.clear_cookies();
-  let resp = server.login("admin@example.com", "brandnewpass").await;
+  let resp = server.login("admin@example.com", "brandnewpassword").await;
   assert_eq!(resp.status(), StatusCode::OK);
 
   server.clear_cookies();
-  let resp = server.login("admin@example.com", "hunter2pass").await;
+  let resp = server.login("admin@example.com", "hunter2password").await;
   assert_eq!(resp.status(), StatusCode::UNAUTHORIZED);
 }
 
@@ -87,7 +87,7 @@ async fn password_change_wrong_old_password_forbidden() {
   let (server, _) = TestServer::start_with_admin().await;
 
   let wrong_old = server.encrypt_password("notmypassword").await;
-  let new_pw = server.encrypt_password("brandnewpass").await;
+  let new_pw = server.encrypt_password("brandnewpassword").await;
   let resp = server
     .post(
       "/user/account/password",
