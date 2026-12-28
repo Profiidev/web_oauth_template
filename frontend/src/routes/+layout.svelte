@@ -75,9 +75,13 @@
     setMode('dark');
     checkToken(true);
 
-    // a 401 anywhere means the session may be gone: let test_token decide
+    // a 401 anywhere means the session may be gone: let test_token decide.
+    // Skipped on public pages: no redirect happens there, and test_token
+    // clears the cookie, which can race with a login in progress.
     const onResponse = (res: Response) => {
-      if (res.status === 401) void checkToken(false);
+      if (res.status === 401 && !noAuthPaths.includes(page.route.id ?? '')) {
+        void checkToken(false);
+      }
       return res;
     };
     client.interceptors.response.use(onResponse);
