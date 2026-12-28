@@ -19,6 +19,7 @@
   } from '#lib/components/nav.svelte.ts';
   import { setMode } from 'mode-watcher';
   import { logout, testToken, type UserInfo } from '#lib/client/index.ts';
+  import { client } from '#lib/client/client.gen.ts';
   import Sidebar from '@profidev/pleiades/components/nav/sidebar/sidebar.svelte';
   import { avatarUrl } from '#lib/permissions.svelte.ts';
   import { buildLoginUrl } from '#lib/redirect.ts';
@@ -45,9 +46,14 @@
     });
   });
 
-  onMount(() => {
-    setMode('dark');
-    testToken().then(async ({ data: dataRaw }) => {
+  let checking = false;
+
+  const checkToken = async (initial: boolean) => {
+    // coalesce bursts of 401s from parallel requests into one check
+    if (checking) return;
+    checking = true;
+    try {
+      const { data: dataRaw } = await testToken();
       let { valid } = (dataRaw as { valid: boolean } | undefined) ?? {
         valid: false
       };
@@ -56,11 +62,25 @@
         if (!noAuthPaths.includes(page.route.id ?? '') && !blockRedirect) {
           goto(buildLoginUrl(page.url.pathname + page.url.search));
         }
-      } else {
+      } else if (initial) {
         let user = await data.user;
         connectWebsocket(user.uuid);
       }
-    });
+    } finally {
+      checking = false;
+    }
+  };
+
+  onMount(() => {
+    setMode('dark');
+    checkToken(true);
+
+    // a 401 anywhere means the session may be gone: let test_token decide
+    const onResponse = (res: Response) => {
+      if (res.status === 401) void checkToken(false);
+      return res;
+    };
+    client.interceptors.response.use(onResponse);
 
     (async () => {
       let { data: status, error } = await data.setupStatus;
@@ -72,6 +92,8 @@
         blockRedirect = false;
       }
     })();
+
+    return () => client.interceptors.response.eject(onResponse);
   });
 </script>
 
