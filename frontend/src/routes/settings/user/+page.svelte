@@ -114,8 +114,9 @@
           label="OpenID Connect Client Secret"
           key="oidc_client_secret"
           placeholder="your-client-secret"
-          disabled={readonly ||
-            settings?.from_env.includes('oidc_client_secret')}
+          disabled={
+            readonly || settings?.from_env.includes('oidc_client_secret')
+          }
         />
         <FormInput
           {...props}
@@ -156,9 +157,9 @@
           text={`${generalSettings?.site_url}api/auth/oidc/callback`}
           variant="outline"
         >
-          <span class="truncate"
-            >{`${generalSettings?.site_url}api/auth/oidc/callback`}</span
-          >
+          <span class="truncate">
+            {`${generalSettings?.site_url}api/auth/oidc/callback`}
+          </span>
         </CopyButton>
       </div>
       <Separator orientation="vertical" class="hidden lg:block" />
@@ -173,8 +174,9 @@
           {...props}
           key="sso_instant_redirect"
           label="Instantly redirect to SSO provider when accessing the login page"
-          disabled={readonly ||
-            settings?.from_env.includes('sso_instant_redirect')}
+          disabled={
+            readonly || settings?.from_env.includes('sso_instant_redirect')
+          }
         />
       </div>
     </div>
@@ -208,8 +210,8 @@
         {:else}
           <Save />
         {/if}
-        {isError ? 'Retry' : 'Save Changes'}</Button
-      >
+        {isError ? 'Retry' : 'Save Changes'}
+      </Button>
     </div>
   {/snippet}
 </BaseForm>

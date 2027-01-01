@@ -46,9 +46,9 @@
   <Card.Root class="mx-auto w-full max-w-sm">
     <Card.Header>
       <Card.Title class="text-2xl">Reset Password</Card.Title>
-      <Card.Description
-        >Enter your new password below to reset your password</Card.Description
-      >
+      <Card.Description>
+        Enter your new password below to reset your password
+      </Card.Description>
     </Card.Header>
     <Card.Content>
       <BaseForm

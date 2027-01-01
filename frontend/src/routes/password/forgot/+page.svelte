@@ -26,9 +26,9 @@
   <Card.Root class="mx-auto w-full max-w-sm">
     <Card.Header>
       <Card.Title class="text-2xl">Forgot Password</Card.Title>
-      <Card.Description
-        >Enter your email address below to reset your password</Card.Description
-      >
+      <Card.Description>
+        Enter your email address below to reset your password
+      </Card.Description>
     </Card.Header>
     <Card.Content>
       <BaseForm schema={forgotPassword} {onsubmit} submitText="Send Reset Link">

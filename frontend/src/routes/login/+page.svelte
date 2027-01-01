@@ -99,9 +99,9 @@
   <Card.Root class="mx-auto w-full max-w-sm">
     <Card.Header>
       <Card.Title class="text-2xl">Login</Card.Title>
-      <Card.Description
-        >Enter your login details below to login</Card.Description
-      >
+      <Card.Description>
+        Enter your login details below to login
+      </Card.Description>
     </Card.Header>
     <Card.Content>
       <BaseForm schema={login} {onsubmit} bind:isLoading submitText="Login">
@@ -134,8 +134,9 @@
       {#if config?.sso_type !== SsoType.NONE}
         <FieldSeparator
           class="*:data-[slot=field-separator-content]:bg-card my-4"
-          >Or continue with</FieldSeparator
         >
+          Or continue with
+        </FieldSeparator>
         <Button
           class="w-full cursor-pointer"
           variant={oidcError ? 'destructive' : 'outline'}
@@ -162,8 +163,8 @@
           {:else}
             <KeyRound />
           {/if}
-          {oidcError ? 'Retry OIDC' : 'OIDC Provider'}</Button
-        >
+          {oidcError ? 'Retry OIDC' : 'OIDC Provider'}
+        </Button>
       {/if}
     </Card.Content>
   </Card.Root>

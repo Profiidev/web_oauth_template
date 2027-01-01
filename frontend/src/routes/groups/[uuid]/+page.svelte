@@ -163,10 +163,12 @@
                 {...props}
                 key="users"
                 label="Group Members"
-                data={users?.map((user) => ({
-                  label: user.name,
-                  value: user.id
-                })) || []}
+                data={
+                  users?.map((user) => ({
+                    label: user.name,
+                    value: user.id
+                  })) || []
+                }
               />
               {#if group?.id !== adminGroup}
                 <Permissions
@@ -200,8 +202,8 @@
             {:else}
               <Save />
             {/if}
-            {isError ? 'Retry' : 'Save Changes'}</Button
-          >
+            {isError ? 'Retry' : 'Save Changes'}
+          </Button>
         </div>
       {/snippet}
     </BaseForm>
